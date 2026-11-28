@@ -1,0 +1,10 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>TikTok connected – Thorsland Games</title><link rel="stylesheet" href="../style.css"></head><body>
+<h1>TikTok connected</h1>
+<p id="m" class="muted">Copy the code below and send it to the Thorsland Games Studio setup.</p>
+<pre id="c" style="white-space:pre-wrap;word-break:break-all;font-size:18px"></pre>
+<script>
+const p=new URLSearchParams(location.search);
+document.getElementById('c').textContent=p.get('code')?p.get('code'):(p.get('error')?('Error: '+p.get('error')+' '+(p.get('error_description')||'')):'No code in URL.');
+</script>
+</body></html>
