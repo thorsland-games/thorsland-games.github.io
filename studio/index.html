@@ -11,6 +11,17 @@
 <li>View counts, likes, comments and shares of our own videos (video.list, user.info.stats) are read to decide which clips to make next.</li>
 </ol>
 <p><a id="go" href="#" style="display:inline-block;padding:12px 20px;background:#000;color:#fff;border-radius:8px;text-decoration:none">Connect TikTok account</a></p>
+<h2>Connected account</h2><div id="acct" class="muted">Loading…</div>
+<h2>Our videos (video.list)</h2><table id="vids" style="width:100%;border-collapse:collapse;font-size:14px"><tr><th align="left">Video</th><th>Views</th><th>Likes</th><th>Comments</th><th>Shares</th></tr></table>
+<h2>Drafts sent to TikTok inbox (video.upload)</h2><ul id="ups"></ul>
+<p class="muted" id="upd"></p>
+<script>
+fetch("data.json?"+Date.now()).then(r=>r.json()).then(d=>{const u=d.user;
+document.getElementById("acct").innerHTML=(u.avatar_url?"<img src=\""+u.avatar_url+"\" width=48 style=\"border-radius:50%;vertical-align:middle\"> ":"")+"<b>"+u.display_name+"</b> — "+(u.bio_description||"")+"<br>Followers: "+u.follower_count+" · Following: "+u.following_count+" · Likes: "+u.likes_count+" · Videos: "+u.video_count+" (user.info.basic, user.info.profile, user.info.stats)";
+const t=document.getElementById("vids");for(const v of d.videos){const r=t.insertRow();r.innerHTML="<td><a href=\""+v.share_url+"\">"+(v.title||v.id).slice(0,60)+"</a></td><td align=center>"+v.view_count+"</td><td align=center>"+v.like_count+"</td><td align=center>"+v.comment_count+"</td><td align=center>"+v.share_count+"</td>";}
+const ul=document.getElementById("ups");for(const x of d.uploads){const li=document.createElement("li");li.textContent=x.file+" — "+x.status+" ("+x.at.slice(0,16).replace("T"," ")+" UTC). Open the TikTok inbox notification to edit and post.";ul.appendChild(li);}
+document.getElementById("upd").textContent="Last synced "+d.updated.slice(0,16).replace("T"," ")+" UTC";});
+</script>
 <p class="muted"><a href="../terms.html">Terms of Service</a> · <a href="../privacy.html">Privacy policy</a></p>
 <script>
 const k='aw4yqc6gdw4avvbl', s=crypto.getRandomValues(new Uint32Array(2)).join('');
