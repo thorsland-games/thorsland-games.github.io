@@ -1,0 +1,19 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Thorsland Games Studio</title><link rel="stylesheet" href="../style.css"></head><body>
+<h1>Thorsland Games Studio</h1>
+<p class="muted">Internal tool used by Thorsland Games to send promo videos from our own games to our own TikTok account.</p>
+<h2>How it works</h2>
+<ol>
+<li>Connect our TikTok account below (Login Kit, scopes: user.info.basic, user.info.profile, user.info.stats, video.list, video.upload).</li>
+<li>Our build system renders a promo clip from gameplay of Spinferno or Trollstorm.</li>
+<li>The clip is uploaded to the TikTok inbox as a <b>draft</b> (Content Posting API, video.upload).</li>
+<li><b>Open the notification in your TikTok inbox to edit and post the video.</b> Nothing is posted automatically.</li>
+<li>View counts, likes, comments and shares of our own videos (video.list, user.info.stats) are read to decide which clips to make next.</li>
+</ol>
+<p><a id="go" href="#" style="display:inline-block;padding:12px 20px;background:#000;color:#fff;border-radius:8px;text-decoration:none">Connect TikTok account</a></p>
+<p class="muted"><a href="../terms.html">Terms of Service</a> · <a href="../privacy.html">Privacy policy</a></p>
+<script>
+const k='aw4yqc6gdw4avvbl', s=crypto.getRandomValues(new Uint32Array(2)).join('');
+document.getElementById('go').href='https://www.tiktok.com/v2/auth/authorize/?client_key='+k+'&scope=user.info.basic,user.info.profile,user.info.stats,video.list,video.upload&response_type=code&redirect_uri='+encodeURIComponent('https://thorsland-games.github.io/tiktok-callback/')+'&state='+s;
+</script>
+</body></html>
