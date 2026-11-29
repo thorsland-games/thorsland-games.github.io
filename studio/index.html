@@ -24,7 +24,7 @@ document.getElementById("upd").textContent="Last synced "+d.updated.slice(0,16).
 </script>
 <p class="muted"><a href="../terms.html">Terms of Service</a> · <a href="../privacy.html">Privacy policy</a></p>
 <script>
-const k='aw4yqc6gdw4avvbl', s=crypto.getRandomValues(new Uint32Array(2)).join('');
+const k=new URLSearchParams(location.search).get('prod')!==null?'aw4yqc6gdw4avvbl':'sbawfk2z2nzczqzy24', s=crypto.getRandomValues(new Uint32Array(2)).join('');
 document.getElementById('go').href='https://www.tiktok.com/v2/auth/authorize/?client_key='+k+'&scope=user.info.basic,user.info.profile,user.info.stats,video.list,video.upload&response_type=code&redirect_uri='+encodeURIComponent('https://thorsland-games.github.io/tiktok-callback/')+'&state='+s;
 </script>
 </body></html>
